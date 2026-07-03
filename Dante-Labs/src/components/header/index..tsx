@@ -129,7 +129,7 @@ const Trident = () => {
                   <div className="py-1  text-gray-400">
                     {item.contents.map(contents => (
                       <Menu.Item key={contents.name}>
-                        <Link href={contents.href}>
+                        <Link href={contents.href} className="block px-4 py-2 text-sm" >
                           {/* <a className=" hover:bg-gray-800 hover:text-white  block px-4 py-2 text-sm" > */}
                           {contents.name}
                           {/* </a> */}

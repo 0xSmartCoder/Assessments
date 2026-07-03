@@ -3,8 +3,14 @@ const { validateBusinessInfo } = require('./middlewares/validator');
 const path = require('path');
 const bodyParser = require('body-parser');
 const cookieParser = require('cookie-parser');
+const cors = require('cors');
 
 const app = express();
+app.use(
+  cors({
+    origin: 'http://localhost:3002',
+  }),
+);
 
 // config
 if (process.env.NODE_ENV !== 'production') {
@@ -15,11 +21,14 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: true }));
 
+
 const user = require('./routes/userRoute');
 const product = require('./routes/productRoute');
 const order = require('./routes/orderRoute');
 const payment = require('./routes/paymentRoute');
+const login = require('./routes/loginRoute');
 
+app.use('/api/login', login);
 app.use('/api/user', user);
 app.use('/api/product', product);
 app.use('/api/order', order);
